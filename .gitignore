@@ -1,0 +1,11 @@
+# OS / Editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+
+# Local backups / exports you may download later
+*backup*.json
+__pycache__/
+*.pyc

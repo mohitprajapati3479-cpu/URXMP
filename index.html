@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>URXMP</title>
+  <meta name="theme-color" content="#f59e0b" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <meta name="description" content="URXMP — Personal productivity workspace with 2000–2100 Indian & Gujarat Calendar, Habits with percentages, researched Daily Journal, Reels Studio, and Book Summaries." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%230b0d12%22/><text x=%2250%22 y=%2266%22 font-family=%22sans-serif%22 font-weight=%22800%22 font-size=%2246%22 text-anchor=%22middle%22 fill=%22%23f59e0b%22>U</text></svg>" />
+</head>
+<body>
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <div class="sidebar-overlay" id="sidebar-overlay" hidden></div>
+
+    <aside class="sidebar" id="sidebar" aria-label="URXMP Navigation">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">U</div>
+        <div>
+          <div class="brand-name">URXMP</div>
+          <div class="brand-sub">Daily Workspace</div>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="home" type="button">
+          <span class="nav-icon" data-icon="home"></span>
+          <span class="nav-label">Home</span>
+        </button>
+        <button class="nav-item" data-view="calendar" type="button">
+          <span class="nav-icon" data-icon="calendar"></span>
+          <span class="nav-label">Calendar</span>
+          <span class="nav-badge amber">2000–2100</span>
+        </button>
+        <button class="nav-item" data-view="habits" type="button">
+          <span class="nav-icon" data-icon="checkSquare"></span>
+          <span class="nav-label">Habits</span>
+          <span class="nav-badge green" id="badge-habits">0%</span>
+        </button>
+        <button class="nav-item" data-view="journal" type="button">
+          <span class="nav-icon" data-icon="edit"></span>
+          <span class="nav-label">Journal</span>
+          <span class="nav-badge indigo" id="badge-journal">0</span>
+        </button>
+        <div class="nav-section-label">Content &amp; Reading</div>
+        <button class="nav-item" data-view="reels" type="button">
+          <span class="nav-icon" data-icon="film"></span>
+          <span class="nav-label">Reels</span>
+          <span class="nav-badge rose" id="badge-reels">0</span>
+        </button>
+        <button class="nav-item" data-view="ideas" type="button">
+          <span class="nav-icon" data-icon="sparkles"></span>
+          <span class="nav-label">Reel Ideas</span>
+          <span class="nav-badge amber" id="badge-ideas">28</span>
+        </button>
+        <button class="nav-item" data-view="books" type="button">
+          <span class="nav-icon" data-icon="bookOpen"></span>
+          <span class="nav-label">Book Summaries</span>
+          <span class="nav-badge sky" id="badge-books">0</span>
+        </button>
+        <div class="nav-section-label">Overview</div>
+        <button class="nav-item" data-view="progress" type="button">
+          <span class="nav-icon" data-icon="trendingUp"></span>
+          <span class="nav-label">Progress</span>
+        </button>
+        <button class="nav-item" data-view="settings" type="button">
+          <span class="nav-icon" data-icon="settings"></span>
+          <span class="nav-label">Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-storage">
+        <div class="storage-row">
+          <span class="storage-dot"></span>
+          <span id="storage-status">Saved Locally</span>
+        </div>
+        <div class="storage-sub" id="storage-detail">IndexedDB + Mirror Backup</div>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-only" id="btn-mobile-menu" type="button" aria-label="Open menu">
+            <span data-icon="menu"></span>
+          </button>
+          <div>
+            <h1 class="topbar-title" id="topbar-title">Home</h1>
+            <p class="topbar-subtitle" id="topbar-subtitle">URXMP — Sab kuch ek jagah</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="sample-pill" id="sample-pill" hidden>SAMPLE DATA</div>
+          <button class="date-chip" id="topbar-date-btn" type="button" title="Jump to Calendar">
+            <span data-icon="clock" data-icon-size="14"></span>
+            <span id="topbar-date-text">—</span>
+          </button>
+          <button class="icon-btn" id="btn-theme-toggle" type="button" title="Toggle Dark / Light Mode" aria-label="Toggle theme">
+            <span data-icon="sun" id="theme-icon"></span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content" id="main-content">
+        <section class="view active" id="view-home" data-panel="home"></section>
+        <section class="view" id="view-calendar" data-panel="calendar"></section>
+        <section class="view" id="view-habits" data-panel="habits"></section>
+        <section class="view" id="view-journal" data-panel="journal"></section>
+        <section class="view" id="view-reels" data-panel="reels"></section>
+        <section class="view" id="view-ideas" data-panel="ideas"></section>
+        <section class="view" id="view-books" data-panel="books"></section>
+        <section class="view" id="view-progress" data-panel="progress"></section>
+        <section class="view" id="view-settings" data-panel="settings"></section>
+      </main>
+    </div>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Mobile Navigation">
+    <button class="bnav-item active" data-view="home" type="button"><span data-icon="home" data-icon-size="19"></span><span>Home</span></button>
+    <button class="bnav-item" data-view="calendar" type="button"><span data-icon="calendar" data-icon-size="19"></span><span>Cal</span></button>
+    <button class="bnav-item" data-view="habits" type="button"><span data-icon="checkSquare" data-icon-size="19"></span><span>Habits</span></button>
+    <button class="bnav-item" data-view="journal" type="button"><span data-icon="edit" data-icon-size="19"></span><span>Journal</span></button>
+    <button class="bnav-item" data-view="reels" type="button"><span data-icon="film" data-icon-size="19"></span><span>Reels</span></button>
+    <button class="bnav-item" data-view="books" type="button"><span data-icon="bookOpen" data-icon-size="19"></span><span>Books</span></button>
+  </nav>
+
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modal-title">Dialog</h2>
+        <button class="icon-btn" id="modal-close" type="button" aria-label="Close"><span data-icon="x"></span></button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <div class="chart-tooltip" id="chart-tooltip" hidden></div>
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <script src="js/icons.js" defer></script>
+  <script src="js/panchang.js" defer></script>
+  <script src="js/calendar-engine.js" defer></script>
+  <script src="js/db.js" defer></script>
+  <script src="js/charts.js" defer></script>
+  <script src="js/analytics.js" defer></script>
+  <script src="js/mp-bookshelf-data.js" defer></script>
+  <script src="js/reel-ideas-data.js" defer></script>
+  <script src="js/views/home.js" defer></script>
+  <script src="js/views/calendar.js" defer></script>
+  <script src="js/views/habits.js" defer></script>
+  <script src="js/views/journal.js" defer></script>
+  <script src="js/views/reels.js" defer></script>
+  <script src="js/views/reel-ideas.js" defer></script>
+  <script src="js/views/books.js" defer></script>
+  <script src="js/views/progress.js" defer></script>
+  <script src="js/views/settings.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
