@@ -1,13 +1,14 @@
 # URXMP
 
 ## Quick Links (Direct Open)
-- **Open URXMP Locally:** [http://127.0.0.1:8765/](http://127.0.0.1:8765/) *(run `start-urxmp.bat` first if not running)*
+- **Live Website (URXMP):** [https://mohitprajapati3479-cpu.github.io/URXMP/](https://mohitprajapati3479-cpu.github.io/URXMP/) *(installable as Desktop/Mobile PWA!)*
+- **Local URL (Optional):** [http://127.0.0.1:8765/](http://127.0.0.1:8765/) *(run `start-urxmp.bat` first if using locally)*
 - **Live 3D Bookshelf (20 Books):** [https://mohitprajapati3479-cpu.github.io/mp-bookshelf/](https://mohitprajapati3479-cpu.github.io/mp-bookshelf/)
 - **HD PDF & Chapter Reader:** [https://mohitprajapati3479-cpu.github.io/mp-bookshelf/books.html](https://mohitprajapati3479-cpu.github.io/mp-bookshelf/books.html)
 - **Script-Wise Reel Ideas (28 Scripts):** [reel-ideas/README.md](reel-ideas/README.md)
 - **GitHub Repository:** [https://github.com/mohitprajapati3479-cpu/URXMP](https://github.com/mohitprajapati3479-cpu/URXMP)
 
-> **Note on Online Live Preview:** `URXMP` is currently **Private**. GitHub Pages on a free plan only supports public repositories (`HTTP 422`), so to get a direct public `github.io` link, either make the repo Public + enable GitHub Pages, or deploy this private repo via Cloudflare Pages / Vercel / Netlify.
+> **Privacy Note:** Your habits, journal entries, calendar events, notes, and personal Reels stay 100% private inside your own browser (`IndexedDB` + `localStorage` mirror) — nothing personal is ever stored in this public repository.
 
 **URXMP** is a local-first, offline-ready, installable **Progressive Web App (PWA)** personal workspace built with zero build tools and zero external runtime dependencies.
 
