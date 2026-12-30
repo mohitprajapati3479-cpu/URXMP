@@ -2,13 +2,11 @@
 window.URXMPViews = window.URXMPViews || {};
 
 window.URXMPViews.home = function (el, ctx) {
-  const { state, DB, Cal, P, Charts, A, icons, navigate } = ctx;
+  const { state, DB, Cal, Charts, A, icons, navigate } = ctx;
   const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const today = DB.todayISO();
-  const [ty, tm, td] = today.split('-').map(Number);
-  const p = P.getDay(ty, tm, td);
   const hr = new Date().getHours();
-  const greet = hr < 12 ? 'Suprabhat' : hr < 17 ? 'Namaste' : hr < 21 ? 'Shubh Sandhya' : 'Shubh Ratri';
+  const greet = hr < 12 ? 'Good Morning' : hr < 17 ? 'Good Afternoon' : hr < 21 ? 'Good Evening' : 'Good Night';
 
   const hToday = A.dayHabits(state, today);
   const h7 = A.habitRange(state, 7, today);
@@ -26,9 +24,6 @@ window.URXMPViews.home = function (el, ctx) {
   el.innerHTML = `
     <div class="hero-card">
       <div>
-        <div style="font-size:0.73rem;font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:0.06em;">
-          ${esc(p.monthLabel)} ${esc(p.paksha)} ${esc(p.tithiName)} ${p.moonEmoji} · VS ${p.vikramSamvat}
-        </div>
         <h2 class="hero-title">${greet}, ${esc(state.prefs.userName || 'Friend')}!</h2>
         <p class="hero-desc">
           Habits today: <strong>${hToday.pct}%</strong> (${hToday.done.length}/${hToday.scheduled.length}) ·

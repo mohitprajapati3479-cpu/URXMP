@@ -1,5 +1,5 @@
 /* URXMP Service Worker — Network-First for local app shell, offline fallback */
-const CACHE_NAME = 'urxmp-app-v1';
+const CACHE_NAME = 'urxmp-app-v2';
 const CORE_ASSETS = [
   './',
   './index.html',
