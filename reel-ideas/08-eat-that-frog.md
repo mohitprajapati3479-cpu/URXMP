@@ -52,7 +52,7 @@ Next kaunsi book/law cover karoon? Comment mein likho!
   - *Visual:* Fast cut every ~2s. Show relatable scenario B-roll + subtitle highlight.
 - **10–22s — Core Book / Law Insight**
   - *Say:* Eat That Frog! (Chapter 3: Apply the 80/20 Rule to Everything, p.29–33) batata hai: 20% of your tasks create 80% of your real results. Always resist clearing easy small items just to feel busy.
-  - *Visual:* Show book cover card + clean bullet popup: (1) Identify the top 1–2 items on a 10-item list that matter more than the other 8 combin  (2) Say no to low-value busywork.
+  - *Visual:* Show book cover card + clean bullet popup: (1) Identify the top 1–2 items on a 10-item list that matter more than the other 8 combined.  (2) Say no to low-value busywork.
 - **22–29s — Practical Action Step**
   - *Say:* Aaj se sirf yeh 1 cheez try karo: Identify the top 1–2 items on a 10-item list that matter more than the other 8 combined. — aur note karo kya badla.
   - *Visual:* Clean checklist animation / finger count 1→2→3 on screen.

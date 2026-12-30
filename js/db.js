@@ -63,7 +63,7 @@ window.URXMPDB = (() => {
     try { return JSON.parse(localStorage.getItem(MIRROR_KEY) || 'null'); } catch { return null; }
   }
   function writeMirror(snapshot) {
-    try { localStorage.setItem(MIRROR_KEY, JSON.stringify({ updatedAt: new Date().toISOString(), data: snapshot })); } catch {}
+    try { localStorage.setItem(MIRROR_KEY, JSON.stringify({ updatedAt: new Date().toISOString(), data: snapshot })); } catch (err) { console.warn('URXMP localStorage mirror skipped:', err?.message || err); }
   }
 
   async function rawGetAll(store) {
@@ -86,7 +86,9 @@ window.URXMPDB = (() => {
       const snapshot = {};
       for (const s of STORES) snapshot[s] = await rawGetAll(s);
       writeMirror(snapshot);
-    } catch {}
+    } catch (err) {
+      console.warn('URXMP mirror sync skipped:', err?.message || err);
+    }
   }
 
   async function put(store, rec) {

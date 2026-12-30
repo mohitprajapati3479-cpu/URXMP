@@ -1,30 +1,30 @@
-/* URXMP Service Worker — Network-First for local app shell, offline fallback */
-const CACHE_NAME = 'urxmp-app-v2';
+/* URXMP Service Worker — Revalidating Network-First with offline fallback */
+const CACHE_NAME = 'urxmp-app-v3';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './css/styles.css',
+  './css/styles.css?v=3',
   './icons/icon-192.png',
   './icons/icon-512.png',
-  './js/icons.js',
-  './js/panchang.js',
-  './js/calendar-engine.js',
-  './js/db.js',
-  './js/charts.js',
-  './js/analytics.js',
-  './js/mp-bookshelf-data.js',
-  './js/reel-ideas-data.js',
-  './js/views/home.js',
-  './js/views/calendar.js',
-  './js/views/habits.js',
-  './js/views/journal.js',
-  './js/views/reels.js',
-  './js/views/reel-ideas.js',
-  './js/views/books.js',
-  './js/views/progress.js',
-  './js/views/settings.js',
-  './js/app.js'
+  './js/icons.js?v=3',
+  './js/panchang.js?v=3',
+  './js/calendar-engine.js?v=3',
+  './js/db.js?v=3',
+  './js/charts.js?v=3',
+  './js/analytics.js?v=3',
+  './js/mp-bookshelf-data.js?v=3',
+  './js/reel-ideas-data.js?v=3',
+  './js/views/home.js?v=3',
+  './js/views/calendar.js?v=3',
+  './js/views/habits.js?v=3',
+  './js/views/journal.js?v=3',
+  './js/views/reels.js?v=3',
+  './js/views/reel-ideas.js?v=3',
+  './js/views/books.js?v=3',
+  './js/views/progress.js?v=3',
+  './js/views/settings.js?v=3',
+  './js/app.js?v=3'
 ];
 
 self.addEventListener('install', (event) => {
@@ -48,9 +48,9 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Network-first so updates always show immediately while staying offline-ready
+  // Always revalidate against origin so updates appear immediately on normal load
   event.respondWith(
-    fetch(req)
+    fetch(req, { cache: 'no-cache' })
       .then((resp) => {
         if (resp && resp.status === 200) {
           const clone = resp.clone();

@@ -16,7 +16,7 @@
   - *Visual:* Fast cut every ~2s. Show relatable scenario B-roll + subtitle highlight.
 - **10–22s — Core Book / Law Insight**
   - *Say:* Ultimate Habit Tracker (1. Daily Habit Matrix & Progress Tracker, p.1–1) batata hai: A single-page 31-day habit grid featuring daily Done/Not Done counters, completion percentage row, weekly grouping (Weeks 1–4 + Extra), and starter habits (Wake up at 5 AM, 10 Min walk, Read for 20 minutes).
-  - *Visual:* Show book cover card + clean bullet popup: (1) Keep your habit list small (3–5 keystone habits) so daily tracking takes under 1 minu  (2) Print and check off habits every night to build visible momentum.
+  - *Visual:* Show book cover card + clean bullet popup: (1) Keep your habit list small (3–5 keystone habits) so daily tracking takes under 1 minute.  (2) Print and check off habits every night to build visible momentum.
 - **22–29s — Practical Action Step**
   - *Say:* Aaj se sirf yeh 1 cheez try karo: Keep your habit list small (3–5 keystone habits) so daily tracking takes under 1 minute. — aur note karo kya badla.
   - *Visual:* Clean checklist animation / finger count 1→2→3 on screen.

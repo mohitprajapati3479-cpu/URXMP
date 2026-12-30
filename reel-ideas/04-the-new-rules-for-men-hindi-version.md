@@ -5,12 +5,12 @@
 
 ---
 ## RI006 — अध्याय 1: विपरीत लिंग और रिश्ते (The Opposite Sex) (p.3–22)
-**Suggested Duration:** 28–35 sec | **On-Screen Hook Text:** `अध्याय 1: विपरीत लिंग और रिश्ते (The Oppos`
+**Suggested Duration:** 28–35 sec | **On-Screen Hook Text:** `अध्याय 1: विपरीत लिंग और रिश्ते`
 
 ### Beat-by-Beat Script
 - **0–3s — Opening Hook**
   - *Say:* Zyada tar log "The New Rules for Men" ka yeh rule tod kar apna game khud kharab karte hain!
-  - *Visual:* Tight close-up + slight zoom-in (105%→112%). Bold center text: "अध्याय 1: विपरीत लिंग और रिश्ते (The Oppos"
+  - *Visual:* Tight close-up + slight zoom-in (105%→112%). Bold center text: "अध्याय 1: विपरीत लिंग और रिश्ते"
 - **3–10s — Relatable Problem**
   - *Say:* Hum roz laws & principles mein mehnat to karte hain, par ek hidden galti humara result rok deti hai.
   - *Visual:* Fast cut every ~2s. Show relatable scenario B-roll + subtitle highlight.

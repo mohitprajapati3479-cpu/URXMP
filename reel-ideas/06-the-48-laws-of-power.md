@@ -16,7 +16,7 @@
   - *Visual:* Fast cut every ~2s. Show relatable scenario B-roll + subtitle highlight.
 - **10–22s — Core Book / Law Insight**
   - *Say:* The 48 Laws of Power (Law 1: Never Outshine the Master, p.24–30) batata hai: When you make someone above you look mediocre in front of others, you create insecurity, not gratitude. People in power protect their position first and reward talent second.
-  - *Visual:* Show book cover card + clean bullet popup: (1) Real-life example: A junior developer publicly fixes the senior architect's bug live   (2) Core rule: Apply 'Never Outshine the Master' thoughtfully in negotiations and strateg
+  - *Visual:* Show book cover card + clean bullet popup: (1) Real-life example: A junior developer publicly fixes the senior architect's bug live in…  (2) Core rule: Apply 'Never Outshine the Master' thoughtfully in negotiations and strategy…
 - **22–29s — Practical Action Step**
   - *Say:* Aaj se sirf yeh 1 cheez try karo: Real-life example: A junior developer publicly fixes the senior architect's bug live in a client call. The architect looks incompetent in front of the client. The junior gets quietly excluded from the next big project, despite being technically right. — aur note karo kya badla.
   - *Visual:* Clean checklist animation / finger count 1→2→3 on screen.
@@ -52,7 +52,7 @@ Next kaunsi book/law cover karoon? Comment mein likho!
   - *Visual:* Fast cut every ~2s. Show relatable scenario B-roll + subtitle highlight.
 - **10–22s — Core Book / Law Insight**
   - *Say:* The 48 Laws of Power (Law 4: Always Say Less Than Necessary, p.54–59) batata hai: Over-explaining looks like you're trying too hard to convince someone, which reads as weakness. A short, confident statement carries more authority and leaves less for the other side to pick apart.
-  - *Visual:* Show book cover card + clean bullet popup: (1) Real-life example: In a salary negotiation, saying "I'll need to think about this" an  (2) Core rule: Apply 'Always Say Less Than Necessary' thoughtfully in negotiations and st
+  - *Visual:* Show book cover card + clean bullet popup: (1) Real-life example: In a salary negotiation, saying "I'll need to think about this" and…  (2) Core rule: Apply 'Always Say Less Than Necessary' thoughtfully in negotiations and…
 - **22–29s — Practical Action Step**
   - *Say:* Aaj se sirf yeh 1 cheez try karo: Real-life example: In a salary negotiation, saying "I'll need to think about this" and staying quiet works better than a 10-minute justification of why you deserve more. The silence puts the pressure back on the other side. 4 — aur note karo kya badla.
   - *Visual:* Clean checklist animation / finger count 1→2→3 on screen.
@@ -88,7 +88,7 @@ Next kaunsi book/law cover karoon? Comment mein likho!
   - *Visual:* Fast cut every ~2s. Show relatable scenario B-roll + subtitle highlight.
 - **10–22s — Core Book / Law Insight**
   - *Say:* The 48 Laws of Power (Law 15: Crush Your Enemy Totally, p.130–137) batata hai: A threat that's only half-defeated often returns angrier and better prepared. Leaving a rival wounded but alive invites revenge.
-  - *Visual:* Show book cover card + clean bullet popup: (1) Real-life example: When a toxic co-founder has to be removed, the remaining founders   (2) Core rule: Apply 'Crush Your Enemy Totally' thoughtfully in negotiations and strategy
+  - *Visual:* Show book cover card + clean bullet popup: (1) Real-life example: When a toxic co-founder has to be removed, the remaining founders…  (2) Core rule: Apply 'Crush Your Enemy Totally' thoughtfully in negotiations and strategy…
 - **22–29s — Practical Action Step**
   - *Say:* Aaj se sirf yeh 1 cheez try karo: Real-life example: When a toxic co-founder has to be removed, the remaining founders buy out his shares completely instead of leaving him a small stake — a small stake would give him a permanent reason to undermine the company. — aur note karo kya badla.
   - *Visual:* Clean checklist animation / finger count 1→2→3 on screen.
@@ -124,7 +124,7 @@ Next kaunsi book/law cover karoon? Comment mein likho!
   - *Visual:* Fast cut every ~2s. Show relatable scenario B-roll + subtitle highlight.
 - **10–22s — Core Book / Law Insight**
   - *Say:* The 48 Laws of Power (Law 29: Plan All the Way to the End, p.259–267) batata hai: Focusing only on the next move without thinking through the final outcome leads to decisions that look smart short- term and disastrous long-term.
-  - *Visual:* Show book cover card + clean bullet popup: (1) Real-life example: A founder who thinks through exit terms and investor control claus  (2) Core rule: Apply 'Plan All the Way to the End' thoughtfully in negotiations and strat
+  - *Visual:* Show book cover card + clean bullet popup: (1) Real-life example: A founder who thinks through exit terms and investor control clauses…  (2) Core rule: Apply 'Plan All the Way to the End' thoughtfully in negotiations and…
 - **22–29s — Practical Action Step**
   - *Say:* Aaj se sirf yeh 1 cheez try karo: Real-life example: A founder who thinks through exit terms and investor control clauses before raising money avoids being pushed out of her own company two funding rounds later. 9 — aur note karo kya badla.
   - *Visual:* Clean checklist animation / finger count 1→2→3 on screen.

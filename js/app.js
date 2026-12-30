@@ -13,7 +13,7 @@
     habits: { title: 'Habits', sub: 'Top percentages, 12 customizable slots, Matrix & Heatmap' },
     journal: { title: 'Journal', sub: 'Researched Morning & Evening format + daily graphs' },
     reels: { title: 'Reels', sub: 'Clean 7-stage studio & 10-point perfection checklist' },
-    ideas: { title: 'Reel Ideas (Scripts)', sub: '28 script-wise Reel ideas from all 20 books (e:\\app\\reel-ideas)' },
+    ideas: { title: 'Reel Ideas (Scripts)', sub: '28 script-wise Reel ideas from all 20 books (Markdown folder included)' },
     books: { title: 'Book Summaries', sub: '20 real books from GitHub (EN/HI/GU) + 3D Bookshelf + Personal Notes' },
     progress: { title: 'Progress', sub: 'Combined overview across Habits, Journal, Reels & Books' },
     settings: { title: 'Settings', sub: 'Preferences, dual-safety local storage & backup' }
@@ -88,9 +88,6 @@
     if (wasDone) set.delete(hid); else set.add(hid);
     await DB.put('habitLogs', { id: iso, completedIds: Array.from(set), isSample: ex?.isSample || false });
     await refresh();
-    if ('serviceWorker' in navigator && (location.protocol === 'http:' || location.protocol === 'https:')) {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
-    }
     if (!wasDone) {
       const st = A.dayHabits(state, iso);
       if (st.scheduled.length > 0 && st.pct === 100) { fireConfetti(); toast('100% Habits Completed!'); }
@@ -129,7 +126,7 @@
     document.getElementById('topbar-date-btn').addEventListener('click', () => { const t = DB.todayISO(); ui.calYear = Number(t.slice(0,4)); ui.calMonth = Number(t.slice(5,7)); ui.calSelected = t; ui.calMode = 'month'; navigate('calendar'); });
     document.getElementById('modal-close').addEventListener('click', closeModal);
     document.getElementById('modal-backdrop').addEventListener('click', (e) => { if (e.target.id === 'modal-backdrop') closeModal(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeModal(); closeDrawer(); } });
     document.getElementById('btn-theme-toggle').addEventListener('click', async () => {
       const next = state.prefs.theme === 'light' ? 'dark' : 'light';
       state.prefs.theme = next; await DB.put('preferences', state.prefs); applyTheme(next);

@@ -52,7 +52,7 @@ Next kaunsi book/law cover karoon? Comment mein likho!
   - *Visual:* Fast cut every ~2s. Show relatable scenario B-roll + subtitle highlight.
 - **10–22s — Core Book / Law Insight**
   - *Say:* Can't Hurt Me (Chapter 4: Taking Souls, p.70–91) batata hai: Inside Navy SEAL Hell Week, Goggins turns the instructors' torture on its head—smiling through pain and outworking standards until he breaks his opponents' expectations.
-  - *Visual:* Show book cover card + clean bullet popup: (1) Outwork expectations so thoroughly that doubts vanish.  (2) Challenge 4: Pick a tough opponent or challenge and earn their respect through relent
+  - *Visual:* Show book cover card + clean bullet popup: (1) Outwork expectations so thoroughly that doubts vanish.  (2) Challenge 4: Pick a tough opponent or challenge and earn their respect through…
 - **22–29s — Practical Action Step**
   - *Say:* Aaj se sirf yeh 1 cheez try karo: Outwork expectations so thoroughly that doubts vanish. — aur note karo kya badla.
   - *Visual:* Clean checklist animation / finger count 1→2→3 on screen.

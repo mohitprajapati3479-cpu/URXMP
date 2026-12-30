@@ -82,7 +82,7 @@ window.URXMPViews.ideas = function (el, ctx) {
     <div class="grid-4" style="margin-bottom:16px;">
       <div class="kpi-card"><span class="kpi-label">Total Script-Wise Ideas</span><span class="kpi-value" style="color:var(--rose);">${ideas.length}</span><span class="kpi-meta">Ready-to-shoot Hinglish scripts</span></div>
       <div class="kpi-card"><span class="kpi-label">Books Covered</span><span class="kpi-value" style="color:var(--sky);">${booksList.length}</span><span class="kpi-meta">All books from MP Bookshelf</span></div>
-      <div class="kpi-card"><span class="kpi-label">Disk Scripts Folder</span><span class="kpi-value" style="color:var(--amber);font-size:1.12rem;">e:\\app\\reel-ideas</span><span class="kpi-meta">20 book .md files + README</span></div>
+      <div class="kpi-card"><span class="kpi-label">Scripts Folder</span><span class="kpi-value" style="color:var(--amber);font-size:1.12rem;"><a href="https://github.com/mohitprajapati3479-cpu/URXMP/tree/main/reel-ideas" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">reel-ideas/ ↗</a></span><span class="kpi-meta">20 book .md files + README</span></div>
       <div class="kpi-card"><span class="kpi-label">Script Structure</span><span class="kpi-value" style="color:var(--green);font-size:1.18rem;">5-Beat Flow</span><span class="kpi-meta">Hook → Setup → Rule → Step → CTA</span></div>
     </div>
 
@@ -185,17 +185,25 @@ window.URXMPViews.ideas = function (el, ctx) {
         </div>
       </div>
     `);
-    document.getElementById('im-copy').addEventListener('click', () => {
-      navigator.clipboard?.writeText(it.fullScript + '\n\n' + it.caption);
-      toast('Full script + caption copied!');
-    });
+    const copyText = (txt, msg) => {
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(txt).then(() => toast(msg)).catch(() => toast('Copy blocked — select text manually.', 'warn'));
+      } else {
+        toast('Clipboard unavailable in this browser.', 'warn');
+      }
+    };
+    document.getElementById('im-copy').addEventListener('click', () => copyText(it.fullScript + '\n\n' + it.caption, 'Full script + caption copied!'));
     document.getElementById('im-md').addEventListener('click', () => downloadIdeaMD(it));
     document.getElementById('im-send').addEventListener('click', async () => { closeModal(); await sendIdeaToReels(it); });
   }
 
   const re = () => window.URXMPViews.ideas(el, ctx);
   el.querySelector('#feat-next')?.addEventListener('click', () => { ui.ideaFeatIdx = (featIdx + 1) % ideas.length; re(); });
-  el.querySelector('#feat-copy')?.addEventListener('click', () => { navigator.clipboard?.writeText(feat.fullScript + '\n\n' + feat.caption); toast('Featured script copied!'); });
+  el.querySelector('#feat-copy')?.addEventListener('click', () => {
+    const txt = feat.fullScript + '\n\n' + feat.caption;
+    if (navigator.clipboard?.writeText) navigator.clipboard.writeText(txt).then(() => toast('Featured script copied!')).catch(() => toast('Copy blocked — select text manually.', 'warn'));
+    else toast('Clipboard unavailable in this browser.', 'warn');
+  });
   el.querySelector('#feat-send')?.addEventListener('click', () => sendIdeaToReels(feat));
   el.querySelectorAll('[data-ic]').forEach((b) => b.addEventListener('click', () => { ui.ideaCat = b.getAttribute('data-ic'); re(); }));
   el.querySelector('#ri-book').addEventListener('change', (e) => { ui.ideaBook = e.target.value; re(); });
