@@ -39,7 +39,7 @@ window.URXMPViews.settings = function (el, ctx) {
             <div class="list-item"><span style="flex:1">Habit Days Logged</span><strong class="mono">${Object.keys(state.habitLogs).length}</strong></div>
             <div class="list-item"><span style="flex:1">Journal Entries</span><strong class="mono">${Object.keys(state.journal).length}</strong></div>
             <div class="list-item"><span style="flex:1">Note Folders</span><strong class="mono">${(state.noteFolders || []).length}</strong></div>
-            <div class="list-item"><span style="flex:1">Notion Pages</span><strong class="mono">${(state.notes || []).length}</strong></div>
+            <div class="list-item"><span style="flex:1">Workspace Pages</span><strong class="mono">${(state.notes || []).length}</strong></div>
             <div class="list-item"><span style="flex:1">Personal Events</span><strong class="mono">${state.calendarEvents.length}</strong></div>
             <div class="list-item"><span style="flex:1">Reels</span><strong class="mono">${state.reels.length}</strong></div>
             <div class="list-item"><span style="flex:1">Book Summaries</span><strong class="mono">${state.books.length}</strong></div>

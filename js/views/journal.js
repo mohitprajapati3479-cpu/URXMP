@@ -16,7 +16,7 @@ window.URXMPViews.journal = function (el, ctx) {
     <div class="between" style="margin-bottom:14px;gap:10px;flex-wrap:wrap;">
       <div class="seg-tabs">
         <button class="seg-tab ${activeTab === 'daily' ? 'active' : ''}" data-j-tab="daily" type="button">${icons.svg('barChart', 13)} Daily Journal &amp; Graphs (${Object.keys(state.journal).length})</button>
-        <button class="seg-tab ${activeTab === 'notion' ? 'active' : ''}" data-j-tab="notion" type="button">${icons.svg('fileText', 13)} Notion Workspace (<span id="j-tab-notion-count">${noteCount}</span>)</button>
+        <button class="seg-tab ${activeTab === 'notion' ? 'active' : ''}" data-j-tab="notion" type="button">${icons.svg('fileText', 13)} Workspace (<span id="j-tab-notion-count">${noteCount}</span>)</button>
       </div>
       <div class="muted" style="font-size:0.74rem;">${activeTab === 'notion' ? 'Folders, block editor, / slash commands & auto-save' : 'Morning Prime + Evening Reflection + daily analytics'}</div>
     </div>

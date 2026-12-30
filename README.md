@@ -8,7 +8,7 @@
 - **Script-Wise Reel Ideas (28 Scripts):** [reel-ideas/README.md](reel-ideas/README.md)
 - **GitHub Repository:** [https://github.com/mohitprajapati3479-cpu/URXMP](https://github.com/mohitprajapati3479-cpu/URXMP)
 
-> **Privacy Note:** Your habits, journal entries, calendar events, notes, and personal Reels stay 100% private inside your own browser (`IndexedDB` + `localStorage` mirror) — nothing personal is ever stored in this public repository.
+> **Privacy Note:** Your habits, journal entries, calendar events, Workspace pages, notes, and personal Reels stay 100% private inside your own browser (`IndexedDB` + `localStorage` mirror) — nothing personal is ever stored in this repository.
 
 **URXMP** is a local-first, offline-ready, installable **Progressive Web App (PWA)** personal workspace built with zero build tools and zero external runtime dependencies.
 
@@ -16,14 +16,22 @@ It combines everything in one clean browser app:
 - **Home** — Daily overview (Daily Score ring, Habits %, Journal 14-day graph, Upcoming Indian/Gujarat festivals, Reels pipeline, Book Summaries shelf, quick actions).
 - **Calendar (2000–2100)** — Every year from 2000 to 2100 with full 12-month overview, Month view, searchable Holidays list, **verified 2027 DoPT + Gujarat GAD/RBI holidays**, astronomical Lahiri Panchang (Tithi, Paksha, Hindu Month, Nakshatra, Vikram/Saka Samvat, Hijri estimate), personal events, birthday reminders, custom reminders, and date notes.
 - **Habits** — Prominent **top percentage strip** (`Today %`, `7-Day %`, `30-Day %`, `Yearly %`), 12 customizable default slots with schedules (`Daily`, `Weekdays`, `Weekends`, `Custom Days`), daily check-off with 100% confetti celebration, **Monthly Matrix (1–31)**, 26-week contribution heatmap, and individual `%` + missed-habit stats.
-- **Journal** — Researched AM + PM daily format combining *Five Minute Journal*, *Bullet Journal Daily Log*, and *Evening Reflection*: Quick Check-In (Mood, Emotion tags, Sleep, Energy, Focus), Morning Prime (3 Gratitude, Top 3 Priorities, Intention, Brain Dump), Evening Reflection (3 Wins, One Lesson Learned, Better Tomorrow, Parking Lot, Free Reflection) + dedicated **Daily Journaling Graphs** (`7d | 30d | 90d | 1y`).
+- **Journal** — Researched AM + PM daily format combining *Five Minute Journal*, *Bullet Journal Daily Log*, and *Evening Reflection* (Quick Check-In, Morning Prime, Evening Reflection + dedicated `7d | 30d | 90d | 1y` **Daily Journaling Graphs**), plus a built-in **Workspace** tab (folders, 11-type block editor, `/` slash commands, Markdown shortcuts, emoji & gradient covers, templates, `.md` export, and auto-save).
 - **Reels** — Clean 7-stage content studio (`Content Ideas → Research → Script Writing → Recording → Editing → Ready to Publish → Published`), 10-point Pre-Post Perfection Checklist inside every Reel (`x/10 %`), simple optional post notes (`Views, Likes, Shares, Saves, What to Change Next Time`), Hook templates & IST posting guide. *(No bloated Reel Analyzer / Reanalyze clutter.)*
-- **Reel Ideas (Scripts)** — **28 ready-to-shoot 5-beat Hinglish scripts** generated from all **20 real books** in your GitHub `mp-bookshelf` library (`e:\app\reel-ideas\` folder + built-in Teleprompter modal, Copy Script, Export `.md`, URL-encoded PDF jump links, and 1-click **Send to Reels Board**).
+- **Reel Ideas (Scripts)** — **28 ready-to-shoot 5-beat Hinglish scripts** generated from all **20 real books** in your GitHub `mp-bookshelf` library (`reel-ideas/` folder + built-in Teleprompter modal, Copy Script, Export `.md`, URL-encoded PDF jump links, and 1-click **Send to Reels Board**).
 - **Book Summaries** — Integrated **20 real books (366 chapters — English 16, Hindi 3, Gujarati 1)** from [`mp-bookshelf`](https://github.com/mohitprajapati3479-cpu/mp-bookshelf), with offline chapter-by-chapter reader, instant cross-book chapter search (e.g., `Law 15`), embedded live **3D Bookshelf** & **HD PDF Reader**, personal yearly reading notes (`.md/.txt/.json` import), and 1-click **Send to Reels** on every chapter.
 - **Progress** — Combined overview across Habits %, Journal consistency, Daily Productivity Trend (`70% Habits + 30% Journal`), 2027 Monthly Habit %, Reels, and Book Summaries.
 - **Settings** — Display name, Dark/Light theme toggle (synced between header & settings), week start day, yearly book goal, live **dual-safety storage status**, JSON Backup Export/Import, optional `[SAMPLE]` data toggle (never auto-loaded), and Factory Reset.
 
 ---
+
+## Restore Full App Anytime From GitHub
+```powershell
+git clone https://github.com/mohitprajapati3479-cpu/URXMP.git
+cd URXMP
+.\start-urxmp.bat
+```
+*(If the repository is **Private**, sign in with GitHub CLI `gh auth login` or a personal access token when cloning. All 20 book chapter summaries, 28 Reel scripts, Calendar Panchang engine, Habits, Journal, Workspace, Reels Studio, icons, and PWA files are stored completely inside this repo.)*
 
 ## How to Run Locally
 
@@ -75,7 +83,7 @@ You can also double-click `index.html` directly (classic `<script defer>` module
 
 ### 4. Dual-Safety Data Storage (`js/db.js`)
 Every write goes to:
-1. **IndexedDB (`URXMP_DB` v1)** — 8 object stores (`habits`, `habitLogs`, `journal`, `calendarEvents`, `calendarNotes`, `reels`, `books`, `preferences`).
+1. **IndexedDB (`URXMP_DB` v2)** — 10 object stores (`habits`, `habitLogs`, `journal`, `noteFolders`, `notes`, `calendarEvents`, `calendarNotes`, `reels`, `books`, `preferences`).
 2. **`localStorage` mirror snapshot (`urxmp_mirror_v1`)** — updated automatically after every mutation. On launch, if IndexedDB is empty while the mirror holds user data, URXMP restores the mirror back into IndexedDB automatically.
 3. Plus **manual JSON Export/Import Backup** inside **Settings**.
 
@@ -122,7 +130,8 @@ URXMP/
 │       ├── home.js             # Daily Home dashboard
 │       ├── calendar.js         # 2000–2100 Calendar, 12M grid, Holidays & Day Inspector
 │       ├── habits.js           # Top % strip, 12 slots, Matrix (1–31), Heatmap
-│       ├── journal.js          # AM + PM Journal & dedicated daily graphs
+│       ├── journal.js          # AM + PM Journal, daily graphs & Workspace tab
+│       ├── journal-notion.js   # Workspace (folders, block editor, / slash menu, auto-save)
 │       ├── reels.js            # 7-stage Reels board + 10-point perfection checklist
 │       ├── reel-ideas.js       # Script-wise Reel Ideas folder + Teleprompter modal
 │       ├── books.js            # 20-book library, chapter search, 3D shelf, personal notes
@@ -136,5 +145,5 @@ URXMP/
 ---
 
 ## External Links / Optional Integrations
-- **Live 3D Bookshelf & HD PDFs:** Hosted on your public GitHub Pages site (`https://mohitprajapati3479-cpu.github.io/mp-bookshelf/`). Works inside the `3D Bookshelf (Live)` tab when online; all 20 book chapter summaries and 28 Reel scripts remain available offline inside URXMP.
+- **Live 3D Bookshelf & HD PDFs:** Hosted via GitHub Pages on `https://mohitprajapati3479-cpu.github.io/mp-bookshelf/`. *(If `mp-bookshelf` is made private on GitHub Free, GitHub Pages stops serving the live 3D iframe, book cover images, and external PDF links online — all 20 book chapter summaries and 28 Reel scripts remain 100% available offline inside `URXMP`, and full PDFs stay safely backed up in the `mp-bookshelf` repo.)*
 - **Not connected (local-first by design):** Multi-device cloud sync / auth (would require Firebase or Supabase credentials) and automatic Instagram Graph API metrics sync (would require an approved Meta Developer app token). Use manual notes + JSON Export/Import Backup anytime.

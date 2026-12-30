@@ -1,4 +1,4 @@
-/* URXMP — Notion-Style Writing Workspace inside Journal (Folders, Pages, Block Editor, / Slash Commands) */
+/* URXMP — Workspace inside Journal (Folders, Pages, Block Editor, / Slash Commands) */
 window.URXMPViews = window.URXMPViews || {};
 
 (() => {
@@ -381,7 +381,7 @@ window.URXMPViews = window.URXMPViews || {};
         <div class="nw-overview">
           <div class="between" style="gap:10px;">
             <div>
-              <h2 style="font-size:1.28rem;font-weight:800;letter-spacing:-0.02em;">Notion-Style Workspace</h2>
+              <h2 style="font-size:1.28rem;font-weight:800;letter-spacing:-0.02em;">Workspace</h2>
               <p class="muted" style="font-size:0.8rem;">Write your own articles, scripts, ideas, book notes &amp; checklists — organized in folders with auto-save.</p>
             </div>
             <div class="row">
@@ -670,7 +670,7 @@ window.URXMPViews = window.URXMPViews || {};
             const val = ta.value;
             const b = activePage.blocks[idx];
 
-            // Notion-style Markdown shortcuts at line start
+            // Markdown shortcuts at line start
             if (b.type === 'text') {
               if (val === '# ') { b.type = 'h1'; b.text = ''; renderBlocks(); schedulePageSave(activePage); focusBlock(idx); return; }
               if (val === '## ') { b.type = 'h2'; b.text = ''; renderBlocks(); schedulePageSave(activePage); focusBlock(idx); return; }
