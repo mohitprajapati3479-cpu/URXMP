@@ -1,14 +1,14 @@
 /* ============================================================================
    URXMP — Dual-Safety Local Persistence Layer
-   Primary: IndexedDB (URXMP_DB v1) + navigator.storage.persist()
+   Primary: IndexedDB (URXMP_DB v2) + navigator.storage.persist()
    Mirror : Automatic localStorage snapshot (urxmp_mirror_v1) on every write
    Guarantees data never disappears when closing and reopening URXMP!
    ============================================================================ */
 window.URXMPDB = (() => {
   const DB_NAME = 'URXMP_DB';
-  const DB_VERSION = 1;
+  const DB_VERSION = 2;
   const MIRROR_KEY = 'urxmp_mirror_v1';
-  const STORES = ['habits', 'habitLogs', 'journal', 'calendarEvents', 'calendarNotes', 'reels', 'books', 'preferences'];
+  const STORES = ['habits', 'habitLogs', 'journal', 'noteFolders', 'notes', 'calendarEvents', 'calendarNotes', 'reels', 'books', 'preferences'];
 
   const DEFAULT_HABITS = [
     { id: 'h01', order: 1, name: 'Wake Up on Time', scheduleType: 'daily', scheduleDays: [0,1,2,3,4,5,6], category: 'Discipline', target: '6:30 AM' },
@@ -171,17 +171,19 @@ window.URXMPDB = (() => {
     let habits = await rawGetAll('habits');
     let habitLogsArr = await rawGetAll('habitLogs');
     let journalArr = await rawGetAll('journal');
+    let noteFolders = await rawGetAll('noteFolders');
+    let notes = await rawGetAll('notes');
     let calendarEvents = await rawGetAll('calendarEvents');
     let calendarNotesArr = await rawGetAll('calendarNotes');
     let reels = await rawGetAll('reels');
     let books = await rawGetAll('books');
     let prefsArr = await rawGetAll('preferences');
 
-    const idbEmpty = !habitLogsArr.length && !journalArr.length && !calendarEvents.length && !reels.length && !books.length;
+    const idbEmpty = !habitLogsArr.length && !journalArr.length && !noteFolders.length && !notes.length && !calendarEvents.length && !reels.length && !books.length;
     const mirror = readMirror();
     if (idbAvailable && idbEmpty && mirror?.data) {
       const d = mirror.data;
-      const mirrorHasData = (d.habitLogs?.length || d.journal?.length || d.calendarEvents?.length || d.reels?.length || d.books?.length);
+      const mirrorHasData = (d.habitLogs?.length || d.journal?.length || d.noteFolders?.length || d.notes?.length || d.calendarEvents?.length || d.reels?.length || d.books?.length);
       if (mirrorHasData) {
         for (const s of STORES) {
           if (Array.isArray(d[s]) && d[s].length) await bulkPut(s, d[s]);
@@ -189,6 +191,8 @@ window.URXMPDB = (() => {
         habits = await rawGetAll('habits');
         habitLogsArr = await rawGetAll('habitLogs');
         journalArr = await rawGetAll('journal');
+        noteFolders = await rawGetAll('noteFolders');
+        notes = await rawGetAll('notes');
         calendarEvents = await rawGetAll('calendarEvents');
         calendarNotesArr = await rawGetAll('calendarNotes');
         reels = await rawGetAll('reels');
@@ -216,12 +220,14 @@ window.URXMPDB = (() => {
     const hasSample =
       habitLogsArr.some((r) => r.isSample) ||
       journalArr.some((r) => r.isSample) ||
+      notes.some((r) => r.isSample) ||
+      noteFolders.some((r) => r.isSample) ||
       calendarEvents.some((r) => r.isSample) ||
       reels.some((r) => r.isSample) ||
       books.some((r) => r.isSample);
 
     return {
-      prefs, habits, habitLogs, journal, calendarEvents, calendarNotes, reels, books, hasSample,
+      prefs, habits, habitLogs, journal, noteFolders, notes, calendarEvents, calendarNotes, reels, books, hasSample,
       storageLabel: idbAvailable ? 'IndexedDB + Mirror Backup' : 'localStorage Active',
       lastMirror: mirror?.updatedAt || null
     };
@@ -295,7 +301,7 @@ window.URXMPDB = (() => {
   }
 
   async function removeSampleData() {
-    for (const s of ['habitLogs', 'journal', 'calendarEvents', 'calendarNotes', 'reels', 'books']) {
+    for (const s of ['habitLogs', 'journal', 'noteFolders', 'notes', 'calendarEvents', 'calendarNotes', 'reels', 'books']) {
       const all = await rawGetAll(s);
       for (const r of all) if (r.isSample) await remove(s, r.id);
     }

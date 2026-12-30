@@ -11,7 +11,7 @@
     home: { title: 'Home', sub: 'URXMP — Sab kuch ek jagah' },
     calendar: { title: 'Calendar (2000–2100)', sub: 'All years, full 12 months, Indian & Gujarat holidays + Panchang' },
     habits: { title: 'Habits', sub: 'Top percentages, 12 customizable slots, Matrix & Heatmap' },
-    journal: { title: 'Journal', sub: 'Researched Morning & Evening format + daily graphs' },
+    journal: { title: 'Journal', sub: 'Daily AM/PM journal, graphs & Notion-style Pages & Folders' },
     reels: { title: 'Reels', sub: 'Clean 7-stage studio & 10-point perfection checklist' },
     ideas: { title: 'Reel Ideas (Scripts)', sub: '28 script-wise Reel ideas from all 20 books (Markdown folder included)' },
     books: { title: 'Book Summaries', sub: '20 real books from GitHub (EN/HI/GU) + 3D Bookshelf + Personal Notes' },
@@ -103,6 +103,7 @@
   function closeDrawer() { document.getElementById('sidebar').classList.remove('open'); document.getElementById('sidebar-overlay').hidden = true; }
   function navigate(view) {
     if (!META[view]) return;
+    window.URXMPViews.flushNotionSave?.();
     currentView = view; closeDrawer();
     document.querySelectorAll('.view').forEach((v) => v.classList.toggle('active', v.dataset.panel === view));
     document.querySelectorAll('[data-view]').forEach((b) => b.classList.toggle('active', b.dataset.view === view));

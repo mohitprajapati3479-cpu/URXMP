@@ -9,6 +9,29 @@ window.URXMPViews.journal = function (el, ctx) {
   const activeDate = ui.jDate || today;
   const range = ui.jRange || 30;
   const search = (ui.jSearch || '').trim().toLowerCase();
+  const activeTab = ui.jTab || 'daily';
+  const noteCount = Array.isArray(state.notes) ? state.notes.length : 0;
+
+  const tabsHTML = `
+    <div class="between" style="margin-bottom:14px;gap:10px;flex-wrap:wrap;">
+      <div class="seg-tabs">
+        <button class="seg-tab ${activeTab === 'daily' ? 'active' : ''}" data-j-tab="daily" type="button">${icons.svg('barChart', 13)} Daily Journal &amp; Graphs (${Object.keys(state.journal).length})</button>
+        <button class="seg-tab ${activeTab === 'notion' ? 'active' : ''}" data-j-tab="notion" type="button">${icons.svg('fileText', 13)} Notion Workspace (<span id="j-tab-notion-count">${noteCount}</span>)</button>
+      </div>
+      <div class="muted" style="font-size:0.74rem;">${activeTab === 'notion' ? 'Folders, block editor, / slash commands & auto-save' : 'Morning Prime + Evening Reflection + daily analytics'}</div>
+    </div>
+  `;
+
+  if (activeTab === 'notion') {
+    el.innerHTML = `${tabsHTML}<div id="j-notion-mount"></div>`;
+    el.querySelectorAll('[data-j-tab]').forEach((b) => b.addEventListener('click', async () => {
+      await window.URXMPViews.flushNotionSave?.();
+      ui.jTab = b.getAttribute('data-j-tab');
+      window.URXMPViews.journal(el, ctx);
+    }));
+    window.URXMPViews.journalNotion?.(el.querySelector('#j-notion-mount'), ctx);
+    return;
+  }
 
   const MOODS = [{ v:1,e:'😫',l:'Rough' },{ v:2,e:'😔',l:'Low' },{ v:3,e:'😐',l:'Neutral' },{ v:4,e:'😊',l:'Good' },{ v:5,e:'🤩',l:'Great' }];
   const EMOTIONS = ['Joyful','Calm','Focused','Grateful','Tired','Stressed','Anxious','Motivated'];
@@ -23,6 +46,7 @@ window.URXMPViews.journal = function (el, ctx) {
     .filter((e) => !search || JSON.stringify(e).toLowerCase().includes(search));
 
   el.innerHTML = `
+    ${tabsHTML}
     <!-- DEDICATED DAILY JOURNALING GRAPHS -->
     <div class="card" style="margin-bottom:18px;">
       <div class="card-header">
@@ -184,6 +208,10 @@ window.URXMPViews.journal = function (el, ctx) {
     inp.addEventListener('input', () => { out.textContent = `${inp.value}/5`; });
   });
 
+  el.querySelectorAll('[data-j-tab]').forEach((b) => b.addEventListener('click', () => {
+    ui.jTab = b.getAttribute('data-j-tab');
+    window.URXMPViews.journal(el, ctx);
+  }));
   el.querySelectorAll('[data-mood]').forEach((b) => b.addEventListener('click', () => { mood = Number(b.getAttribute('data-mood')); el.querySelectorAll('[data-mood]').forEach((x) => x.classList.remove('active')); b.classList.add('active'); }));
   el.querySelectorAll('[data-em]').forEach((b) => b.addEventListener('click', () => { const em = b.getAttribute('data-em'); const idx = emotionTags.indexOf(em); if (idx >= 0) { emotionTags.splice(idx, 1); b.classList.remove('active'); } else { emotionTags.push(em); b.classList.add('active'); } }));
   el.querySelectorAll('[data-jr]').forEach((b) => b.addEventListener('click', () => { ui.jRange = Number(b.getAttribute('data-jr')); window.URXMPViews.journal(el, ctx); }));
